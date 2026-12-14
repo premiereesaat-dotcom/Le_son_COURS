@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Émission et perception d'un son</title>
+<meta name="claude:search" content="Cours interactif de physique de seconde sur le son : création et propagation, période et fréquence, lecture d'oscillogrammes, puissances de dix et millisecondes, domaines de fréquences, niveau d'intensité sonore en décibels, hauteur et timbre. Chaque notion est suivie d'animations, de simulateurs et de quiz corrigés, puis d'exercices d'entraînement avec score.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#130f1c);--ink:light-dark(#1b1530,#ece8f5);--vio:light-dark(#4b2e83,#b79cf0);--deep:light-dark(#3a2168,#251a3d);--lil:light-dark(#f2edfb,#1e1730);--acc:light-dark(#d9481f,#ff8a65);--ok:light-dark(#16794c,#5fd49a);--ko:light-dark(#b8321f,#ff7b6b);--mut:light-dark(#5d5670,#a8a2b9);--line:light-dark(#dcd4ea,#3a3150);--card:light-dark(#fff,#1a1426);--okb:light-dark(#e6f5ec,#143024);--kob:light-dark(#fbe9e5,#3a1a16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,system-ui,sans-serif;line-height:1.1;margin:0 0 .5em}
+h2{font-size:clamp(28px,4vw,42px);color:var(--vio)}h3{font-size:21px;margin-top:1.4em}
+p{margin:.5em 0}.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button,select,input{font:inherit;font-size:16px}button{cursor:pointer;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--vio);background:var(--vio);color:var(--bg);font-weight:600}button.ghost{background:transparent;color:var(--vio)}button:disabled{cursor:default;opacity:.85}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--vio);min-height:32px}input:not([type]),input[inputmode]{min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:11em}select{min-height:44px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:4px 8px}
+.scroll{overflow-x:auto}svg text{fill:var(--mut);font:13px "Source Sans 3",sans-serif}html{scroll-padding-top:72px;scroll-behavior:smooth}sup{line-height:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--deep);color:#fff}.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px;align-items:center;padding-block:40px 36px}
+.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.05;color:#fff}.hero p{color:#e4dcf5;max-width:34em}
+.scr{background:#0f1a14;border-radius:18px;padding:12px;box-shadow:0 0 0 6px #2c2341}.scr canvas{width:100%;height:clamp(200px,32vw,330px);display:block}
+.scr small{display:block;color:#8fd9a8;font-size:13px;padding:6px 4px 0}
+@media(max-width:800px){.hero .wrap{grid-template-columns:1fr}}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}nav .wrap{display:flex;align-items:center;gap:6px}
+nav .scroll{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}nav a{flex:none;color:var(--ink);text-decoration:none;padding:12px 10px;font-weight:600;font-size:15px;border-radius:8px}nav a:hover{background:var(--lil)}
+#score{flex:none;background:var(--acc);color:#fff;font-weight:700;border-radius:99px;padding:6px 14px;font-size:15px}
+</style>
+<header class="hero"><div class="wrap">
+<div><h1>Émission et perception d'un son</h1>
+<p>Le cours complet, avec des animations à manipuler et un quiz après chaque notion. Ton score s'affiche en haut de la page et se met à jour à chaque réponse.</p>
+<p style="font-size:15px;opacity:.85">I Création · II Propagation · III Période et fréquence · IV Perception · V Hauteur et timbre · Exercices</p></div>
+<div class="scr"><canvas id="heroc" height="300" aria-label="Oscillogramme animé d'un son"></canvas><small>Tension (mV) en fonction du temps : le son d'un instrument vu au micro</small></div>
+</div></header>
+<nav><div class="wrap"><div class="scroll">
+<a href="#creation">I Création</a><a href="#propagation">II Propagation</a><a href="#periode">III Période</a><a href="#lecture">Lire un graphe</a><a href="#milli">ms et 10ⁿ</a><a href="#perception">IV Fréquences</a><a href="#decibel">Décibels</a><a href="#timbre">V Timbre</a><a href="#exercices">Exercices</a><a href="#bilan">Bilan</a>
+</div><span id="score" title="Bonnes réponses / questions répondues">0 / 0</span></div></nav>
+
+<style>
+section{padding:48px 0;border-bottom:1px solid var(--line)}section.alt{background:var(--lil)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;align-items:start}
+.key{border-left:5px solid var(--acc);background:var(--card);padding:12px 18px;border-radius:0 12px 12px 0;margin:14px 0}
+.key b{color:var(--acc)}.f{font-family:Lexend,sans-serif;font-size:24px;color:var(--vio);font-weight:700;text-align:center;margin:8px 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.box canvas{width:100%;display:block;border-radius:10px}.lab{font-size:14px;color:var(--mut)}
+.read{font-family:Lexend,sans-serif;font-size:20px;color:var(--vio);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.warn{background:var(--kob);border-radius:12px;padding:12px 16px;margin:14px 0}.warn b{color:var(--ko)}
+.quiz{margin-top:24px;border:2px solid var(--vio);border-radius:16px;padding:18px;background:var(--card)}
+.quiz>h3{margin:0 0 8px;color:var(--vio)}
+.q{padding:12px 0;border-top:1px dashed var(--line)}.q:first-of-type{border-top:0}.qt{font-weight:600}
+.ch{display:flex;flex-wrap:wrap;gap:8px}.ch button{background:var(--card);color:var(--ink);border-color:var(--line);font-weight:400;text-align:left}
+.ch button:hover:not(:disabled){border-color:var(--vio)}.ch button.good{border-color:var(--ok);background:var(--okb);color:var(--ink)}.ch button.bad{border-color:var(--ko);background:var(--kob);color:var(--ink)}
+.fb{margin-top:8px;padding:10px 14px;border-radius:10px}.fb.ok{background:var(--okb)}.fb.ko{background:var(--kob)}.fb.ok b{color:var(--ok)}.fb.ko b{color:var(--ko)}
+.nrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.u{font-weight:600}
+.gen{margin-top:14px;padding:16px;border-radius:14px;background:var(--lil)}section.alt .gen{background:var(--bg)}
+.gen .row span{color:var(--mut);font-size:14px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:6px 10px;text-align:center}th{background:var(--lil);color:var(--vio)}
+.bars div{display:grid;grid-template-columns:5em minmax(0,1fr) 6em;gap:10px;align-items:center;margin:6px 0}.bars i{display:block;height:22px;border-radius:6px;background:var(--vio)}
+</style>
+
+<section id="creation"><div class="wrap">
+<h2>I Création d'un son</h2>
+<div class="two"><div>
+<p>Un son est produit par la <b>vibration</b> d'un objet (corde de guitare, de piano ou de violon) ou d'un fluide (air dans la chambre de combustion d'un moteur, air brutalement chauffé sur le parcours d'un éclair).</p>
+<p>La vibration peut être <b>amplifiée</b> : par un circuit électrique et un haut-parleur, ou par une <b>caisse de résonance</b> qui fait vibrer ses parois et l'air contenu dans l'objet creux.</p>
+<div class="key"><b>À retenir.</b> Un signal sonore a besoin d'un <b>milieu matériel</b> pour se propager : il n'y a pas de son dans le vide. Le son est une <b>onde mécanique</b>, alors que la lumière, qui se propage aussi dans le vide, est une <b>onde électromagnétique</b>.</div>
+</div>
+<div class="box"><h3 style="margin-top:0">La cloche à vide</h3>
+<canvas id="bellc" height="230" aria-label="Sonnerie dans une cloche dont on retire l'air"></canvas>
+<label class="lab" for="air">Air restant dans la cloche : <b id="airv">100 %</b></label>
+<input type="range" id="air" min="0" max="100" value="100">
+<div class="row"><button id="bellplay">Faire sonner</button><span class="lab">On pompe l'air : le son reçu par l'oreille s'affaiblit, puis disparaît.</span></div>
+</div></div>
+<div class="quiz"><h3>Quiz : création d'un son</h3><div id="q1"></div></div>
+</div></section>
+
+<section id="propagation" class="alt"><div class="wrap">
+<h2>II Propagation du son</h2>
+<div class="two"><div>
+<p>Le milieu de propagation doit être <b>matériel et élastique</b> (compressible puis capable de revenir en place) pour que la perturbation se transmette <b>de proche en proche</b>.</p>
+<p>La propagation d'un son ressemble à celle d'une compression le long des spires d'un ressort : c'est un signal <b>longitudinal</b>. Dans l'air, c'est une <b>variation de pression</b> qui se propage de l'émetteur au récepteur (oreille ou micro). Les molécules d'air, elles, ne font qu'osciller sur place.</p>
+</div>
+<div class="box"><h3 style="margin-top:0">Compressions et dilatations</h3>
+<canvas id="longc" height="170" aria-label="Animation d'une onde longitudinale"></canvas>
+<div class="row"><button id="longp" class="ghost">Pause</button><span class="lab">Suis la molécule orange : elle avance et recule, mais ne voyage pas jusqu'à l'oreille.</span></div></div>
+</div>
+
+<h3>Vitesse de propagation</h3>
+<div class="two"><div>
+<p>Le son ne se déplace pas instantanément. Sa vitesse se calcule avec la distance <i>d</i> parcourue (en m) pendant la durée Δ<i>t</i> (en s) :</p>
+<div class="f">v = d / Δt</div>
+<div class="bars" id="speeds"></div>
+<p class="lab">Valeurs usuelles vers 20 °C.</p>
+<div class="key"><b>À retenir.</b> Le son est en général plus lent dans les gaz, plus rapide dans les liquides et encore plus dans les solides. Ce n'est pas la densité seule qui compte : l'hélium est bien moins dense que l'air, et pourtant le son y va presque trois fois plus vite. Ce qui fait la différence, c'est surtout la <b>rigidité</b> du milieu (un milieu peu compressible transmet plus vite la perturbation).</div>
+</div>
+<div class="box"><h3 style="margin-top:0">Calculateur d'orage</h3>
+<p>On voit l'éclair presque instantanément (la lumière va à 300 000 km/s), le tonnerre arrive plus tard.</p>
+<label class="lab" for="orage">Durée entre l'éclair et le tonnerre : <b id="oragev"></b></label>
+<input type="range" id="orage" min="0" max="15" step="0.5" value="3">
+<p class="read" id="orager"></p></div>
+</div>
+<div class="quiz"><h3>Quiz : propagation</h3><div id="q2"></div><div id="q2n"></div></div>
+</div></section>
+
+<section id="periode"><div class="wrap">
+<h2>III Période et fréquence</h2>
+<div class="two"><div>
+<p>Un phénomène est <b>périodique</b> s'il se répète identique à lui-même à intervalles de temps égaux.</p>
+<p>La <b>période</b> <i>T</i> est la durée d'un motif élémentaire ; elle s'exprime en secondes (s).</p>
+<p>La <b>fréquence</b> <i>f</i> est le nombre de motifs (de répétitions) par seconde ; elle s'exprime en hertz (Hz). Le hertz est l'inverse de la seconde : 1 Hz = 1 s<sup>−1</sup>.</p>
+<div class="f">f = 1 / T</div>
+<div class="key"><b>Attention aux unités.</b> Dans f = 1/T, <i>T</i> doit être en <b>secondes</b> pour obtenir <i>f</i> en <b>hertz</b>.</div>
+</div>
+<div class="box"><h3 style="margin-top:0">Fais varier la fréquence</h3>
+<canvas id="pfc" height="220" aria-label="Signal sinusoïdal de fréquence réglable"></canvas>
+<label class="lab" for="pf">Fréquence : <b id="pfv"></b></label>
+<input type="range" id="pf" min="100" max="1000" step="10" value="250">
+<p class="read" id="pfr"></p>
+<div class="row"><button id="pfplay" class="ghost">Écouter (1 s)</button><span class="lab">Plus la fréquence est grande, plus la période est courte.</span></div></div>
+</div>
+
+<h3>Observer un son : micro et oscillogramme</h3>
+<div class="two"><div>
+<p>Un <b>microphone</b> est un <b>capteur</b> : il transforme une grandeur physique (la pression de l'air, en pascal) en une autre (une tension électrique, en volt). On visualise ensuite cette tension au cours du temps avec un oscilloscope ou un ordinateur muni d'un logiciel d'acquisition.</p>
+<p>Pour un son quelconque mais périodique, on observe la répétition d'un <b>motif élémentaire</b> qui n'est pas forcément une sinusoïde. Un <b>son pur</b> (émis par exemple par un diapason) a la forme d'une <b>sinusoïde</b>.</p>
+</div>
+<div class="box"><div class="row"><button id="shpure">Son pur (diapason)</button><button id="shcomp" class="ghost">Son complexe (instrument)</button></div>
+<svg id="shsvg" width="100%" role="img" aria-label="Oscillogramme"></svg>
+<p class="lab" id="shtxt"></p></div>
+</div>
+
+<h3>Exemple résolu : mesurer une période avec précision</h3>
+<div class="two"><div class="box"><svg id="exsvg" width="100%" role="img" aria-label="Oscillogramme d'un diapason"></svg></div>
+<div><p>Pour plus de précision, on mesure la durée de <b>plusieurs motifs</b> puis on divise par le nombre de motifs. Clique sur « Étape suivante ».</p>
+<ol id="exsteps"></ol><button id="exnext">Étape suivante</button></div></div>
+
+<div class="quiz"><h3>Quiz : période et fréquence</h3><div id="q3"></div></div>
+</div></section>
+
+<section id="lecture" class="alt"><div class="wrap">
+<h2>Lire un graphe sans se tromper</h2>
+<div class="two"><div>
+<ol>
+<li><b>Lis l'échelle</b> de l'axe du temps : combien de millisecondes par carreau ?</li>
+<li><b>Choisis un point facile à retrouver</b> : un sommet, ou un passage par zéro en montant.</li>
+<li><b>Compte des motifs complets.</b> Entre 5 sommets successifs, il y a <b>4</b> motifs, pas 5 : on compte les intervalles, pas les sommets.</li>
+<li><b>Mesure la durée Δt</b> du plus grand nombre de motifs possible, puis calcule T = Δt / n.</li>
+<li><b>Convertis T en secondes</b> avant de calculer f = 1/T.</li>
+</ol>
+<div class="warn"><b>Piège fréquent.</b> D'un sommet au creux suivant, il ne s'écoule qu'une <b>demi-période</b>.</div>
+</div>
+<div class="box"><h3 style="margin-top:0">Repère les pièges</h3><svg id="pitsvg" width="100%" role="img" aria-label="Oscillogramme annoté"></svg>
+<p class="lab">Flèche orange : du sommet 1 au sommet 5. Flèche violette : d'un sommet au creux suivant.</p></div>
+</div>
+<div class="quiz"><h3>Quiz : lecture d'oscillogramme</h3><div id="q4"></div>
+<svg id="cplxsvg" width="100%" role="img" aria-label="Signal périodique non sinusoïdal" style="margin-top:12px"></svg><div id="q4b"></div></div>
+
+<h3>Laboratoire de mesure</h3>
+<p>Un nouvel oscillogramme à chaque fois. <b>Clique sur le graphe</b> pour placer deux curseurs : la durée entre eux s'affiche. Puis trouve <i>T</i> et <i>f</i>.</p>
+<div class="box"><svg id="labsvg" width="100%" role="img" aria-label="Oscillogramme à mesurer"></svg>
+<p class="read" id="labr">Place le premier curseur.</p>
+<div id="labq"></div>
+<div class="row"><button id="labnew">Nouvel oscillogramme</button><button id="labshow" class="ghost">Montrer la méthode</button></div><p id="labm" class="lab"></p></div>
+</div></section>
+
+<section id="milli"><div class="wrap">
+<h2>Millisecondes et puissances de 10</h2>
+<div class="two"><div>
+<p>Les périodes des sons sont très courtes : on les exprime souvent en <b>millisecondes</b>. Le préfixe <b>milli</b> signifie « millième » : 1 ms = 10<sup>−3</sup> s = 0,001 s.</p>
+<table><thead><tr><th>Préfixe</th><th>Symbole</th><th>Facteur</th><th>Son inverse</th></tr></thead><tbody>
+<tr><td>micro</td><td>µ</td><td>10<sup>−6</sup></td><td>méga (M) 10<sup>6</sup></td></tr>
+<tr><td>milli</td><td>m</td><td>10<sup>−3</sup></td><td>kilo (k) 10<sup>3</sup></td></tr>
+<tr><td>kilo</td><td>k</td><td>10<sup>3</sup></td><td>milli (m) 10<sup>−3</sup></td></tr>
+<tr><td>méga</td><td>M</td><td>10<sup>6</sup></td><td>micro (µ) 10<sup>−6</sup></td></tr></tbody></table>
+<div class="key"><b>L'inverse des milli, ce sont des milliers.</b> 1 / (1 ms) = 1 / 10<sup>−3</sup> s = 10<sup>3</sup> Hz = 1 kHz.<br>Une période en <b>ms</b> donne directement une fréquence en <b>kHz</b> : T = 2 ms → f = 1/2 kHz = 0,5 kHz = 500 Hz.<br>De même, une fréquence en kHz donne une période en ms.</div>
+<p>Règles utiles : 10<sup>a</sup> × 10<sup>b</sup> = 10<sup>a+b</sup> et 1 / 10<sup>n</sup> = 10<sup>−n</sup>.</p>
+</div>
+<div class="box"><h3 style="margin-top:0">La machine à inverser</h3>
+<div class="row"><input id="invx" inputmode="decimal" value="2,5" aria-label="Valeur"><select id="invu" aria-label="Unité"><option>s</option><option selected>ms</option><option>µs</option><option>Hz</option><option>kHz</option><option>MHz</option></select></div>
+<div id="invr" style="font-size:18px"></div></div>
+</div>
+<div class="quiz"><h3>Quiz : puissances de 10</h3><div id="q5"></div>
+<div class="gen"><div class="row"><b>Entraînement à volonté</b><span id="gcvs"></span></div><div id="gconv"></div><button id="gconvn">Nouvel exercice</button></div></div>
+</div></section>
+
+<section id="perception" class="alt"><div class="wrap">
+<h2>IV Perception d'un son</h2>
+<h3 style="margin-top:0">1. Fréquences audibles</h3>
+<div class="two"><div>
+<p>L'oreille humaine perçoit en théorie les sons de fréquence comprise entre <b>20 Hz et 20 000 Hz</b> (cette limite haute baisse avec l'âge).</p>
+<ul><li><b>Infrasons</b> : en dessous de 20 Hz (inaudibles).</li>
+<li><b>Graves</b> : de 20 Hz à 200 Hz.</li>
+<li><b>Médiums</b> : de 200 Hz à 2 000 Hz.</li>
+<li><b>Aigus</b> : de 2 000 Hz à 20 000 Hz.</li>
+<li><b>Ultrasons</b> : au-delà de 20 kHz (inaudibles pour nous).</li></ul>
+<p>Applications des ultrasons : l'<b>échographie</b> médicale (1 à 10 MHz) et le <b>nettoyage</b> des bijoux (40 à 80 kHz), assuré par la cavitation, c'est-à-dire la création puis l'implosion de micro-bulles.</p>
+</div>
+<div class="box"><h3 style="margin-top:0">Explorateur de fréquences</h3>
+<div id="fmap"></div>
+<label class="lab" for="fx">Fréquence : <b id="fxv"></b></label>
+<input type="range" id="fx" min="0" max="7" step="0.01" value="2.64">
+<p class="read" id="fxr"></p>
+<div class="row"><button id="fxplay" class="ghost">Écouter (1 s)</button><span class="lab">Volume faible. Un haut-parleur ordinaire ne reproduit ni les infrasons ni les ultrasons.</span></div></div>
+</div>
+<div class="quiz"><h3>Quiz : domaines de fréquences</h3>
+<div class="gen" style="margin-top:0"><div class="row"><b>Classe ce son</b><span id="gfs"></span></div><div id="gfreq"></div><button id="gfreqn">Autre son</button></div></div>
+</div></section>
+
+<section id="decibel"><div class="wrap">
+<h2>2. Niveau d'intensité sonore</h2>
+<div class="two"><div>
+<p>Le niveau d'intensité sonore <i>L</i> se mesure en <b>décibels (dB)</b> avec un sonomètre. Son échelle est <b>logarithmique</b> : on n'ajoute pas des décibels comme des longueurs.</p>
+<table><thead><tr><th>Puissance (ou intensité) sonore</th><th>Niveau sonore</th></tr></thead><tbody>
+<tr><td>× 2</td><td><b>+ 3 dB</b></td></tr><tr><td>× 4 (= ×2 ×2)</td><td>+ 6 dB</td></tr><tr><td>× 10</td><td><b>+ 10 dB</b></td></tr><tr><td>× 100</td><td><b>+ 20 dB</b></td></tr><tr><td>× 1 000</td><td>+ 30 dB</td></tr><tr><td>÷ 2</td><td>− 3 dB</td></tr></tbody></table>
+<div class="key"><b>Exemple.</b> Une automobile produit 80 dB. Deux automobiles identiques ne produisent pas 160 dB mais <b>83 dB</b> : la puissance sonore est doublée.</div>
+<p>Seuils pour l'oreille humaine : <b>0 dB</b> seuil d'audibilité (à 1 000 Hz), <b>85 dB</b> seuil de risque, <b>90 dB</b> seuil de danger, <b>120 dB</b> seuil de douleur. Au-delà du seuil de risque, il y a risque de perte d'audition.</p>
+</div>
+<div class="box"><h3 style="margin-top:0">Les intervalles singuliers</h3>
+<p class="lab">On part d'une source à 60 dB. Multiplie ou divise sa puissance.</p>
+<div class="row"><button data-k="2">× 2</button><button data-k="10">× 10</button><button data-k="100">× 100</button><button data-k="0.5" class="ghost">÷ 2</button><button data-k="0.1" class="ghost">÷ 10</button><button id="dbreset" class="ghost">Recommencer</button></div>
+<p class="read" id="dbr"></p><div id="dbscale"></div>
+<p class="lab" id="dbhist"></p>
+<h3>Plusieurs sources identiques</h3>
+<div class="row"><label class="lab" for="dbl1">Une source :</label><select id="dbl1"><option>50</option><option>60</option><option selected>70</option><option>80</option></select><span class="lab">dB</span></div>
+<label class="lab" for="dbn">Nombre de sources : <b id="dbnv"></b></label><input type="range" id="dbn" min="1" max="100" value="2">
+<p class="read" id="dbnr"></p></div>
+</div>
+<div class="quiz"><h3>Quiz : décibels</h3><div id="q6"></div>
+<div class="gen"><div class="row"><b>Entraînement à volonté</b><span id="gdbs"></span></div><div id="gdb"></div><button id="gdbn">Nouvel exercice</button></div></div>
+</div></section>
+
+<section id="timbre" class="alt"><div class="wrap">
+<h2>V Hauteur et timbre</h2>
+<div class="two"><div>
+<p>Le son d'un instrument résulte de la superposition de signaux sinusoïdaux. Leurs fréquences sont des multiples d'une fréquence de base, la <b>fréquence fondamentale</b> <i>f</i><sub>1</sub>, qui fixe la note : c'est la <b>hauteur</b> du son.</p>
+<p>Les fréquences multiples <i>f</i><sub>n</sub> = n × <i>f</i><sub>1</sub> sont les <b>harmoniques</b> (la fondamentale est l'harmonique de rang 1).</p>
+<div class="key"><b>À retenir.</b> Pour une même note jouée par deux instruments, les harmoniques ont les <b>mêmes fréquences</b> (660 Hz, 1 320 Hz, 1 980 Hz…), mais pas les mêmes <b>amplitudes</b> : certaines sont fortes, d'autres faibles ou absentes, selon la façon dont l'instrument vibre et résonne. C'est ce qui donne à chaque instrument son <b>timbre</b>.</div>
+<p class="lab">Les réglages des boutons ci-contre sont des approximations simplifiées pour illustrer l'idée.</p>
+</div>
+<div class="box"><h3 style="margin-top:0">Synthétiseur d'harmoniques</h3>
+<div class="row"><button data-p="pur">Diapason</button><button data-p="flute" class="ghost">Type flûte</button><button data-p="clar" class="ghost">Type clarinette</button><button data-p="guit" class="ghost">Type guitare</button></div>
+<canvas id="hwc" height="150" aria-label="Forme du signal"></canvas>
+<div id="hsl"></div>
+<div class="row"><label class="lab" for="hf">Fondamentale</label><select id="hf"><option value="220">220 Hz</option><option value="330">330 Hz</option><option value="440" selected>440 Hz</option><option value="660">660 Hz</option></select><button id="hplay" class="ghost">Écouter</button></div></div>
+</div>
+<div class="quiz"><h3>Quiz : hauteur et timbre</h3><div id="q7"></div></div>
+</div></section>
+
+<style>.ex{margin-top:30px}.ex>h3{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.ex>h3 span{color:var(--acc)}
+#ordsrc,#orddst{display:flex;flex-wrap:wrap;gap:8px;min-height:52px}#orddst{border:2px dashed var(--line);border-radius:12px;padding:8px;flex-direction:column}#orddst div{padding:8px 12px;border-radius:8px;background:var(--lil)}
+.ck{display:flex;flex-wrap:wrap;gap:14px}.ck label{display:flex;gap:6px;align-items:center;min-height:44px}.ck input{width:22px;height:22px;accent-color:var(--vio)}
+#t5 input{width:5em}</style>
+<section id="exercices"><div class="wrap">
+<h2>Exercices d'entraînement</h2>
+<p>Les exercices du cours, en version interactive. Ils reprennent toutes les notions vues plus haut.</p>
+
+<div class="ex"><h3><span>Exercice 1</span> Décrire le principe de l'émission sonore</h3>
+<p>Un pianiste joue une note. Remets les étapes dans l'ordre en cliquant dessus.</p>
+<div id="ordsrc"></div><div id="orddst" style="margin-top:10px"></div>
+<div class="row"><button id="ordreset" class="ghost">Recommencer</button></div><div id="ordfb"></div></div>
+
+<div class="ex"><h3><span>Exercice 2</span> Comparer des valeurs de vitesse</h3>
+<p>Un signal sonore met 3,0 s pour parcourir 1 000 m dans l'air. Il parcourt 15 m dans l'eau liquide en 1,0 × 10<sup>−2</sup> s.</p>
+<div id="e2"></div><div id="e2b"></div></div>
+
+<div class="ex"><h3><span>Exercice 3</span> Déterminer la période d'un signal sonore</h3>
+<p>Voici le signal émis par un diapason. Place deux curseurs sur des sommets éloignés, puis détermine <i>T</i> et <i>f</i>.</p>
+<div class="box"><svg id="e3svg" width="100%" role="img" aria-label="Signal du diapason"></svg><p class="read" id="e3r">Place le premier curseur.</p></div>
+<div id="e3"></div></div>
+
+<div class="ex"><h3><span>Exercice 4</span> Représenter des domaines de fréquence</h3>
+<div class="two"><div><table><thead><tr><th>Animal</th><th>Fréquences audibles (Hz)</th></tr></thead><tbody><tr><td>Humain</td><td>20 – 20 000</td></tr><tr><td>Chien</td><td>50 – 60 000</td></tr><tr><td>Dauphin</td><td>100 – 200 000</td></tr><tr><td>Éléphant</td><td>15 – 10 000</td></tr></tbody></table>
+<p>1. Sur un axe gradué en hertz (sans souci d'échelle), place le domaine audible de l'humain, les infrasons et les ultrasons. 2. Ajoute les domaines des animaux.</p>
+<button id="e4show" class="ghost">Afficher la correction</button><div id="e4map" hidden style="margin-top:12px"></div></div>
+<div class="gen" style="margin-top:0"><b>Qui entend ce son ?</b> Coche tous les bons animaux.<div id="e4q"></div><div class="row"><button id="e4chk">Vérifier</button><button id="e4new" class="ghost">Autre son</button></div><div id="e4fb"></div></div></div></div>
+
+<div class="ex"><h3><span>Exercice 5</span> Relier des grandeurs</h3>
+<p>Lorsque l'intensité sonore <i>I</i> double, le niveau d'intensité sonore <i>L</i> augmente de 3 dB. Complète le tableau.</p>
+<div class="scroll"><table id="t5"><tbody><tr><th><i>I</i> (W·m<sup>−2</sup>)</th><td>2,5 × 10<sup>−6</sup></td><td>5,0 × 10<sup>−6</sup></td><td>1,0 × 10<sup>−5</sup></td><td>2,0 × 10<sup>−5</sup></td><td>8,0 × 10<sup>−5</sup></td></tr>
+<tr><th><i>L</i> (dB)</th><td>64</td><td><input inputmode="decimal" data-a="67" aria-label="L pour 5,0e-6"></td><td><input inputmode="decimal" data-a="70" aria-label="L pour 1,0e-5"></td><td><input inputmode="decimal" data-a="73" aria-label="L pour 2,0e-5"></td><td><input inputmode="decimal" data-a="79" aria-label="L pour 8,0e-5"></td></tr></tbody></table></div>
+<div class="row"><button id="t5chk">Vérifier</button><button id="t5sol" class="ghost">Solution</button></div><div id="t5fb"></div></div>
+</div></section>
+
+<style>#bilan{background:var(--deep);color:#fff;border:0}#bilan h2{color:#fff}#bilan .box{background:#ffffff14;border-color:#ffffff30;color:#fff}#bilan .big{font:700 clamp(44px,7vw,72px)/1 Lexend,sans-serif;color:#ffb199}#bilan button{background:#fff;color:#3a2168;border-color:#fff}
+#memo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}#memo div{background:#ffffff14;border-radius:12px;padding:14px}#memo b{color:#ffb199}</style>
+<section id="bilan"><div class="wrap">
+<h2>Bilan</h2>
+<div class="two"><div class="box"><div class="big" id="bscore">0 / 0</div><p id="bmsg">Réponds aux quiz pour voir ton score.</p><button id="breset">Remettre le score à zéro</button></div>
+<div id="memo">
+<div><b>Création</b><br>Un son naît d'une vibration et a besoin d'un milieu matériel. Onde mécanique, longitudinale.</div>
+<div><b>Vitesse</b><br>v = d / Δt. Air ≈ 340 m/s, eau ≈ 1 500 m/s, acier ≈ 5 800 m/s.</div>
+<div><b>Période et fréquence</b><br>f = 1 / T, avec T en s et f en Hz. T en ms ↔ f en kHz.</div>
+<div><b>Lecture d'un graphe</b><br>Mesurer n motifs complets, puis T = Δt / n. Sommet → creux = T/2.</div>
+<div><b>Domaines</b><br>Infrasons &lt; 20 Hz &lt; audible &lt; 20 kHz &lt; ultrasons.</div>
+<div><b>Décibels</b><br>×2 → +3 dB, ×10 → +10 dB, ×100 → +20 dB. Risque 85, danger 90, douleur 120 dB.</div>
+<div><b>Hauteur et timbre</b><br>Hauteur = fréquence fondamentale. Timbre = amplitudes des harmoniques.</div>
+</div></div>
+</div></section>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const probe=document.createElement('span');probe.hidden=true;document.body.appendChild(probe);const cv=n=>{probe.style.color=`var(${n})`;return getComputedStyle(probe).color};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const L=(x,d=4)=>Number(x).toLocaleString('fr-FR',{maximumSignificantDigits:d});
+const sci=(x,d=3)=>{if(!x)return '0';const e=Math.floor(Math.log10(Math.abs(x))+1e-9);const m=x/10**e;return e===0?L(m,d):`${L(m,d)} × 10<sup>${e<0?'−'+(-e):e}</sup>`};
+const fq=f=>f>=1e6?L(f/1e6,3)+' MHz':f>=1e3?L(f/1e3,3)+' kHz':L(f,3)+' Hz';
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- score ---------- */
+let S={};try{S=JSON.parse(localStorage.getItem('son-cours-v1')||'{}')}catch(e){S={}}
+const save=()=>{try{localStorage.setItem('son-cours-v1',JSON.stringify(S))}catch(e){}};
+function upd(){const k=Object.keys(S),g=k.filter(x=>S[x]).length,t=`${g} / ${k.length}`;$('#score').textContent=t;$('#bscore').textContent=t;
+ const r=k.length?g/k.length:0;$('#bmsg').textContent=!k.length?'Réponds aux quiz pour voir ton score.':r>=.8?'Excellent travail : les notions sont maîtrisées.':r>=.5?'Bon début. Reprends les sections où tu as hésité.':'Relis le cours et refais les entraînements à volonté.'}
+function rec(id,ok){if(!(id in S)){S[id]=ok?1:0;save();upd()}}
+$('#breset').onclick=()=>{S={};save();upd()};upd();
+
+/* ---------- number parsing ---------- */
+function pn(s){s=String(s).trim().replace(/\s/g,'').replace(/−/g,'-').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g,c=>'0123456789-'['⁰¹²³⁴⁵⁶⁷⁸⁹⁻'.indexOf(c)]).replace(/,/g,'.');
+ s=s.replace(/^10\^?([-+]?\d+)$/,'1e$1').replace(/[×x*·]10\^?([-+]?\d+)$/i,'e$1').replace(/\.10(?:\^([-+]?\d+)|([-+]\d+))$/,(m,a,b)=>'e'+(a||b));
+ return /^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(s)?parseFloat(s):NaN}
+function hint(v,a){if(!a||!v)return 'Réessaie, ou affiche la solution.';const r=Math.log10(Math.abs(v/a)),k=Math.round(r);
+ if(k!==0&&Math.abs(r-k)<.03)return `Ta valeur est ${L(10**Math.abs(k))} fois trop ${k>0?'grande':'petite'} : vérifie les conversions d'unités (ms ↔ s, kHz ↔ Hz…).`;
+ if(Math.abs(Math.abs(r)-Math.log10(2))<.03)return 'Tu es à un facteur 2 près : as-tu mesuré une demi-période, ou compté les sommets au lieu des intervalles ?';
+ if(Math.abs(v/a-1)<.25)return 'Tu es proche : vérifie ta lecture du graphe et tes arrondis.';
+ return 'Réessaie, ou affiche la solution.'}
+
+/* ---------- quiz renderers ---------- */
+function qcm(root,list){
+ const draw=()=>{root.innerHTML=list.map((it,i)=>`<div class="q" data-i="${i}"><p class="qt">${it.q}</p><div class="ch">${it.c.map((c,j)=>`<button data-j="${j}">${c}</button>`).join('')}</div><div class="fb" hidden></div></div>`).join('')+(list.length>1?'<button class="ghost rq" style="margin-top:8px">Recommencer ce quiz</button>':'');
+ root.querySelectorAll('.q').forEach(qe=>{const it=list[+qe.dataset.i],bs=qe.querySelectorAll('.ch button');
+  bs.forEach(b=>b.onclick=()=>{const ok=+b.dataset.j===it.a;bs.forEach(x=>{x.disabled=true;if(+x.dataset.j===it.a)x.classList.add('good')});if(!ok)b.classList.add('bad');
+   const fb=qe.querySelector('.fb');fb.hidden=false;fb.className='fb '+(ok?'ok':'ko');fb.innerHTML=(ok?'<b>Bravo !</b> ':'<b>Pas tout à fait.</b> ')+it.e;rec(it.id,ok);if(it.then)it.then(ok)})});
+ const r=root.querySelector('.rq');if(r)r.onclick=draw};draw()}
+function numQ(root,list,cb){
+ root.innerHTML=list.map((it,i)=>`<div class="q" data-i="${i}"><p class="qt">${it.q}</p><div class="nrow"><input inputmode="decimal" placeholder="ta réponse" aria-label="Réponse"><span class="u">${it.u||''}</span><button class="chk">Vérifier</button><button class="sol ghost">Solution</button></div><div class="fb" hidden></div></div>`).join('');
+ root.querySelectorAll('.q').forEach(qe=>{const it=list[+qe.dataset.i],inp=qe.querySelector('input'),fb=qe.querySelector('.fb');
+  const show=(c,h)=>{fb.hidden=false;fb.className='fb '+c;fb.innerHTML=h};
+  const go=()=>{const v=pn(inp.value);if(isNaN(v)){show('ko','Écris un nombre, par exemple 2,5 ou 2,5×10^-3 ou 2,5e-3.');return}
+   const ok=it.abs!=null?Math.abs(v-it.a)<=it.abs:Math.abs(v-it.a)<=Math.abs(it.a)*(it.tol??.02);
+   show(ok?'ok':'ko',ok?'<b>Exact !</b> '+it.e:'<b>Non.</b> '+hint(v,it.a));rec(it.id,ok);if(cb)cb(ok)};
+  qe.querySelector('.chk').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()};
+  qe.querySelector('.sol').onclick=()=>{rec(it.id,false);show('ko','<b>Solution.</b> '+it.e)}})}
+function series(btn,rs,stat,make,kind){const root=$(rs);let n=0,g=0;const st=()=>{$(stat).textContent=n?`Série : ${g} / ${n}`:''};
+ const nx=()=>{const it=make();it.id='g'+Date.now()+Math.random();let done=false;const cb=ok=>{if(!done){done=true;n++;if(ok)g++;st()}};
+  if(kind==='qcm'){it.then=cb;qcm(root,[it])}else numQ(root,[it],cb)};$(btn).onclick=nx;nx()}
+
+/* ---------- canvas helper + animation loop ---------- */
+function prep(c){const r=devicePixelRatio||1,W=c.clientWidth||600;if(c.hasAttribute('height')&&!c.dataset.h)c.dataset.h=c.getAttribute('height');const H=c.dataset.h?+c.dataset.h:c.clientHeight;if(c.dataset.h)c.style.height=H+'px';if(c.width!==Math.round(W*r)||c.height!==Math.round(H*r)){c.width=Math.round(W*r);c.height=Math.round(H*r)}const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,W,H);return [x,W,H]}
+const anims=[];let t0=performance.now();
+const io=new IntersectionObserver(es=>es.forEach(e=>{const a=anims.find(a=>a.el===e.target);if(a)a.vis=e.isIntersecting}));
+function anim(el,fn){const a={el,fn,vis:true};anims.push(a);io.observe(el);fn(0)}
+function loop(t){const s=(t-t0)/1000;anims.forEach(a=>{if(a.vis&&!a.paused)a.fn(s)});if(!RM)requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+addEventListener('resize',()=>anims.forEach(a=>a.fn(a.last||0)));
+
+/* ---------- audio ---------- */
+let AC=null;function ac(){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
+function tone(f,g=.12,d=1,wave){const a=ac();if(!a)return;const o=a.createOscillator(),v=a.createGain();if(wave)o.setPeriodicWave(wave);else o.frequency.value=f;if(wave)o.frequency.value=f;
+ v.gain.setValueAtTime(0,a.currentTime);v.gain.linearRampToValueAtTime(g,a.currentTime+.03);v.gain.setValueAtTime(g,a.currentTime+d-.1);v.gain.linearRampToValueAtTime(0,a.currentTime+d);o.connect(v).connect(a.destination);o.start();o.stop(a.currentTime+d+.05)}
+
+/* ---------- hero ---------- */
+anim($('#heroc'),s=>{const [x,W,H]=prep($('#heroc'));x.strokeStyle='#1f3a2a';x.lineWidth=1;
+ for(let i=1;i<10;i++){x.beginPath();x.moveTo(W*i/10,0);x.lineTo(W*i/10,H);x.stroke()}for(let j=1;j<8;j++){x.beginPath();x.moveTo(0,H*j/8);x.lineTo(W,H*j/8);x.stroke()}
+ x.strokeStyle='#5ff08f';x.lineWidth=2.5;x.shadowColor='#5ff08f';x.shadowBlur=8;x.beginPath();
+ for(let p=0;p<=W;p+=2){const t=p/W*4*Math.PI*2+s*2,v=Math.sin(t)+.5*Math.sin(2*t+.6)+.3*Math.sin(3*t+1.2);const y=H/2-v*H*.24;p?x.lineTo(p,y):x.moveTo(p,y)}x.stroke();x.shadowBlur=0});
+
+/* ---------- I cloche ---------- */
+const bell=$('#bellc');let air=1,ring=-9;
+anim(bell,s=>{const [x,W,H]=prep(bell);const ink=cv('--ink'),vio=cv('--vio'),acc=cv('--acc'),mut=cv('--mut');const cx=W*.36,cy=H*.55;
+ x.strokeStyle=mut;x.lineWidth=2;x.beginPath();x.moveTo(cx-95,H-20);x.lineTo(cx-95,70);x.quadraticCurveTo(cx-95,20,cx,20);x.quadraticCurveTo(cx+95,20,cx+95,70);x.lineTo(cx+95,H-20);x.stroke();
+ x.fillStyle=mut;x.fillRect(cx-115,H-20,230,8);x.fillRect(cx-6,H-12,12,12);x.font='13px "Source Sans 3"';x.fillText('vers la pompe',cx+12,H-2);
+ const dt=s-ring,sh=dt<1.2?Math.sin(dt*60)*4*(1-dt/1.2):0;
+ x.fillStyle=acc;x.beginPath();x.arc(cx+sh,cy-10,26,Math.PI,0);x.lineTo(cx+26+sh,cy+14);x.lineTo(cx-26+sh,cy+14);x.closePath();x.fill();x.fillRect(cx-3,cy+14,6,8);
+ for(let i=0;i<Math.round(air*14);i++){const a=(i*137.5)%360*Math.PI/180,r=40+((i*53)%45);x.fillStyle=mut;x.globalAlpha=.5;x.beginPath();x.arc(cx+Math.cos(a)*r,cy+Math.sin(a)*r*.7-10,2,0,7);x.fill()}x.globalAlpha=1;
+ if(dt<2.2&&dt>0){for(let k=0;k<4;k++){const r=((dt*120)+k*35)%170;x.globalAlpha=Math.max(0,air*(1-r/170));x.strokeStyle=vio;x.lineWidth=3;x.beginPath();x.arc(cx,cy-10,r+30,-0.6,0.6);x.stroke()}x.globalAlpha=1}
+ const ex=W*.86;x.fillStyle=ink;x.font='600 14px "Source Sans 3"';x.textAlign='center';x.fillText('Oreille',ex,40);x.textAlign='start';
+ const lv=dt>0&&dt<2.2?air*(1-dt/2.2):0;x.strokeStyle=mut;x.strokeRect(ex-12,52,24,H-90);x.fillStyle=vio;const hh=(H-92)*lv;x.fillRect(ex-11,52+(H-91)-hh,22,hh)});
+$('#air').oninput=e=>{air=e.target.value/100;$('#airv').textContent=e.target.value+' %';anims.find(a=>a.el===bell).fn(0)};
+$('#bellplay').onclick=()=>{ring=(performance.now()-t0)/1000;if(air>0.02)tone(880,.15*air,1.2);if(RM)anims.find(a=>a.el===bell).fn(ring+.3)};
+
+qcm($('#q1'),[
+ {id:'q1a',q:'Pourquoi n\'entend-on aucun bruit dans l\'espace, même près d\'une explosion ?',c:['Parce que le son va trop vite dans le vide','Parce qu\'il n\'y a pas de milieu matériel pour transmettre la vibration','Parce que les explosions ne vibrent pas','Parce que la lumière masque le son'],a:1,e:'Le son est une onde mécanique : il lui faut de la matière (air, eau, solide) qui vibre de proche en proche. Dans le vide, rien ne peut transmettre la vibration.'},
+ {id:'q1b',q:'Quelle est l\'origine de tout son ?',c:['Une vibration','Une lumière','Un courant électrique','Une chaleur'],a:0,e:'Corde, membrane, colonne d\'air, air chauffé par un éclair : un son naît toujours d\'une vibration.'},
+ {id:'q1c',q:'À quoi sert la caisse de résonance d\'une guitare ?',c:['À accorder la guitare','À amplifier la vibration des cordes','À rendre le son plus aigu','À créer la vibration'],a:1,e:'Les parois et l\'air de la caisse se mettent à vibrer avec les cordes : le son produit est beaucoup plus fort.'},
+ {id:'q1d',q:'La lumière du Soleil nous parvient à travers le vide spatial. C\'est donc une onde…',c:['mécanique','sonore','électromagnétique','longitudinale'],a:2,e:'Une onde électromagnétique se propage même dans le vide, contrairement au son.'}]);
+
+/* ---------- II longitudinal ---------- */
+const lc=$('#longc');let lpause=false,lt=0,lprev=0;
+anim(lc,s=>{if(!lpause)lt+=Math.min(.05,Math.max(0,s-lprev));lprev=s;const [x,W,H]=prep(lc);const vio=cv('--vio'),acc=cv('--acc'),mut=cv('--mut');
+ x.fillStyle=mut;x.fillRect(8,H/2-30,14,60);x.beginPath();x.moveTo(22,H/2-18);x.lineTo(40,H/2-38);x.lineTo(40,H/2+38);x.lineTo(22,H/2+18);x.fill();
+ const ph=Math.sin(-lt*3*Math.PI);x.fillStyle=vio;x.fillRect(40+ph*4,H/2-38,3,76);
+ const n=Math.floor((W-70)/9),lam=W/3.2;
+ for(let i=0;i<n;i++){const x0=55+i*9,d=7*Math.sin(2*Math.PI*(x0/lam)-lt*3*Math.PI);for(let r=0;r<7;r++){const y=H/2-48+r*16+((i*7+r*3)%5)-2;x.fillStyle=(i===Math.floor(n/2)&&r===3)?acc:vio;x.globalAlpha=(i===Math.floor(n/2)&&r===3)?1:.7;x.beginPath();x.arc(x0+d,y,(i===Math.floor(n/2)&&r===3)?5:3,0,7);x.fill()}}
+ x.globalAlpha=1;const xm=55+Math.floor(n/2)*9;x.strokeStyle=acc;x.setLineDash([3,3]);x.beginPath();x.moveTo(xm,H/2-62);x.lineTo(xm,H/2+62);x.stroke();x.setLineDash([]);
+ x.fillStyle=mut;x.font='13px "Source Sans 3"';x.fillText('position de repos',xm+4,H-4)});
+$('#longp').onclick=e=>{lpause=!lpause;e.target.textContent=lpause?'Reprendre':'Pause'};
+
+$('#speeds').innerHTML=[['air',340],['hélium',1000],['eau',1500],['acier',5800]].map(([m,v])=>`<div><span>${m}</span><i style="width:${v/5800*100}%"></i><b>${L(v)} m/s</b></div>`).join('');
+const og=()=>{const t=+$('#orage').value;$('#oragev').textContent=L(t)+' s';$('#orager').innerHTML=`d = v × Δt = 340 × ${L(t)} = ${L(340*t)} m ${t>0?`≈ ${L(340*t/1000,2)} km`:''}`};$('#orage').oninput=og;og();
+
+qcm($('#q2'),[
+ {id:'q2a',q:'Dans l\'air, qu\'est-ce qui se propage de l\'émetteur jusqu\'à l\'oreille ?',c:['Les molécules d\'air, qui voyagent jusqu\'à l\'oreille','Une variation de pression, transmise de proche en proche','De la lumière','Un courant électrique'],a:1,e:'Chaque couche d\'air pousse la suivante puis revient en place : c\'est la perturbation (la compression) qui voyage, pas la matière.'},
+ {id:'q2b',q:'Classe les milieux du plus lent au plus rapide pour le son.',c:['acier, eau, air','air, eau, acier','eau, air, acier','air, acier, eau'],a:1,e:'Air ≈ 340 m/s, eau ≈ 1 500 m/s, acier ≈ 5 800 m/s : gaz < liquide < solide en général.'},
+ {id:'q2c',q:'L\'hélium est environ 7 fois moins dense que l\'air, et le son y va presque 3 fois plus vite. Que peut-on en conclure ?',c:['Plus un milieu est dense, plus le son est rapide','La densité seule ne permet pas de prévoir la vitesse du son','Le tableau est faux','Le son ne se propage pas dans l\'hélium'],a:1,e:'La vitesse dépend surtout de la rigidité du milieu (sa résistance à la compression). Comparer seulement les densités mène à des erreurs.'},
+ {id:'q2d',q:'Un son est-il un signal longitudinal ou transversal ?',c:['Longitudinal','Transversal'],a:0,e:'Les couches d\'air oscillent dans la direction même de la propagation, comme les spires d\'un ressort qu\'on comprime.'}]);
+numQ($('#q2n'),[
+ {id:'q2e',q:'On entend le tonnerre 3,0 s après avoir vu l\'éclair. À quelle distance est l\'orage ? (v = 340 m/s)',u:'m',a:1020,tol:.03,e:'d = v × Δt = 340 × 3,0 = 1 020 m ≈ 1,0 km.'},
+ {id:'q2f',q:'Combien de temps met le son pour parcourir 3,0 km dans l\'eau ? (v = 1 500 m/s)',u:'s',a:2,tol:.03,e:'Δt = d / v = 3 000 m / 1 500 m/s = 2,0 s. Pense à convertir 3,0 km en 3 000 m.'}]);
+
+/* ---------- oscilloscope SVG ---------- */
+function scope(svg,o){let G={};const st={c:[]};
+ function draw(){const W=svg.clientWidth||600,H=o.h||250,ml=46,mr=16,mt=12,mb=40;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);
+  const pw=W-ml-mr,ph=H-mt-mb,X=t=>ml+t/o.tmax*pw,Y=v=>mt+ph/2-v/o.ymax*ph/2;G={ml,pw,X,Y};
+  const line=cv('--line'),mut=cv('--mut'),vio=cv('--vio'),acc=cv('--acc');let s='';const nd=Math.round(o.tmax/o.dt),step=pw/nd<34?2:1;
+  for(let i=0;i<=nd;i++){const t=i*o.dt;s+=`<line x1="${X(t)}" x2="${X(t)}" y1="${mt}" y2="${mt+ph}" stroke="${line}"/>`;if(i%step===0)s+=`<text x="${X(t)}" y="${mt+ph+16}" text-anchor="middle">${L(t)}</text>`}
+  for(let v=-o.ymax;v<=o.ymax+1e-9;v+=o.dy){s+=`<line x1="${ml}" x2="${ml+pw}" y1="${Y(v)}" y2="${Y(v)}" stroke="${line}"/><text x="${ml-6}" y="${Y(v)+4}" text-anchor="end">${L(v)}</text>`}
+  s+=`<line x1="${ml}" x2="${ml+pw}" y1="${Y(0)}" y2="${Y(0)}" stroke="${mut}"/><text x="${ml+pw}" y="${H-4}" text-anchor="end">temps (ms)</text><text x="4" y="${mt+10}">mV</text>`;
+  let d='';for(let i=0;i<=700;i++){const t=i/700*o.tmax;d+=(i?'L':'M')+X(t).toFixed(1)+' '+Y(o.fn(t)).toFixed(1)}
+  s+=`<path d="${d}" fill="none" stroke="${vio}" stroke-width="2.5"/>`;
+  if(o.extra)s+=o.extra(X,Y,{acc,vio,mut});
+  st.c.forEach((t,i)=>{s+=`<line x1="${X(t)}" x2="${X(t)}" y1="${mt}" y2="${mt+ph}" stroke="${acc}" stroke-width="2" stroke-dasharray="6 4"/><text x="${X(t)+4}" y="${mt+14}" style="fill:${acc};font-weight:700">${i+1}</text>`});
+  if(st.c.length===2){const [a,b]=st.c,y=mt+ph*.12;s+=`<line x1="${X(a)}" x2="${X(b)}" y1="${y}" y2="${y}" stroke="${acc}" stroke-width="2"/><text x="${(X(a)+X(b))/2}" y="${y-5}" text-anchor="middle" style="fill:${acc};font-weight:700">Δt = ${L(Math.abs(b-a),3)} ms</text>`}
+  svg.innerHTML=s}
+ if(o.click){svg.style.cursor='crosshair';svg.addEventListener('click',e=>{const r=svg.getBoundingClientRect(),sc=(svg.viewBox.baseVal.width||r.width)/r.width;let t=((e.clientX-r.left)*sc-G.ml)/G.pw*o.tmax;t=Math.max(0,Math.min(o.tmax,Math.round(t/o.snap)*o.snap));if(st.c.length>=2)st.c=[];st.c.push(+t.toFixed(4));draw();o.click(st.c)})}
+ const ro=new ResizeObserver(()=>draw());ro.observe(svg);draw();return {draw,st,o}}
+const sine=(T,A,ph=0)=>t=>A*Math.sin(2*Math.PI*t/T+ph);
+const cplx=(T,A,ph=0)=>t=>{const w=2*Math.PI*t/T+ph;return A*(Math.sin(w)+.55*Math.sin(2*w+.9)+.3*Math.sin(3*w+.3))/1.45};
+const curT=(svgEl,el)=>c=>{const r=$(el);if(c.length===1)r.textContent='Place le second curseur.';else r.textContent=`Durée entre les curseurs : Δt = ${L(Math.abs(c[1]-c[0]),3)} ms. Combien de motifs complets contient-elle ?`};
+
+/* ---------- III period module ---------- */
+const pfc=$('#pfc');
+anim(pfc,()=>{const f=+$('#pf').value,T=1/f;const [x,W,H]=prep(pfc);const line=cv('--line'),vio=cv('--vio'),acc=cv('--acc'),mut=cv('--mut'),ink=cv('--ink');const ml=34,pw=W-ml-10,tm=.01,top=26,bot=H-30,y0=(top+bot)/2,A=(bot-top)/2-6;
+ x.strokeStyle=line;x.lineWidth=1;for(let i=0;i<=10;i++){const p=ml+pw*i/10;x.beginPath();x.moveTo(p,top);x.lineTo(p,bot);x.stroke()}
+ for(const k of [-1,-.5,.5,1]){x.beginPath();x.moveTo(ml,y0-k*A);x.lineTo(ml+pw,y0-k*A);x.stroke()}
+ x.strokeStyle=ink;x.lineWidth=1.5;x.beginPath();x.moveTo(ml,y0);x.lineTo(ml+pw,y0);x.stroke();x.beginPath();x.moveTo(ml,top);x.lineTo(ml,bot);x.stroke();
+ x.fillStyle=mut;x.font='13px "Source Sans 3"';x.textAlign='right';x.fillText('0',ml-6,y0+4);x.fillText('+',ml-6,y0-A+4);x.fillText('−',ml-6,y0+A+4);
+ x.textAlign='center';for(let i=0;i<=10;i+=2)x.fillText(i+' ms',Math.min(W-20,Math.max(ml,ml+pw*i/10)),H-10);
+ x.strokeStyle=vio;x.lineWidth=2.5;x.beginPath();for(let p=0;p<=pw;p++){const t=p/pw*tm,y=y0-Math.sin(2*Math.PI*t/T)*A;p?x.lineTo(ml+p,y):x.moveTo(ml+p,y)}x.stroke();
+ const a=ml+T/4/tm*pw,b=ml+1.25*T/tm*pw;x.strokeStyle=acc;x.fillStyle=acc;x.lineWidth=2;x.setLineDash([4,4]);for(const q of [a,b]){x.beginPath();x.moveTo(q,top-8);x.lineTo(q,y0-A);x.stroke()}x.setLineDash([]);
+ x.beginPath();x.moveTo(a,top-8);x.lineTo(b,top-8);x.stroke();x.font='700 14px "Source Sans 3"';x.fillText('T',(a+b)/2,top-12);x.textAlign='start'});
+const pfu=()=>{const f=+$('#pf').value;$('#pfv').textContent=f+' Hz';$('#pfr').innerHTML=`T = 1 / ${f} = ${L(1/f,3)} s = <b>${L(1000/f,3)} ms</b> · ${f} motifs par seconde`;anims.find(a=>a.el===pfc).fn(0)};$('#pf').oninput=pfu;pfu();
+$('#pfplay').onclick=()=>tone(+$('#pf').value,.1,1);
+
+const sh=scope($('#shsvg'),{tmax:10,dt:1,ymax:30,dy:10,fn:sine(2.5,22),h:220});
+const shs=(p)=>{sh.o.fn=p?sine(2.5,22):cplx(2.5,24);sh.draw();$('#shtxt').textContent=p?'Son pur : une sinusoïde de période 2,5 ms.':'Son complexe : le motif n\'est pas une sinusoïde, mais il se répète toutes les 2,5 ms. La période est la même.';$('#shpure').className=p?'':'ghost';$('#shcomp').className=p?'ghost':''};
+$('#shpure').onclick=()=>shs(1);$('#shcomp').onclick=()=>shs(0);shs(1);
+
+let exk=0;const exT=2.275;
+const exs=scope($('#exsvg'),{tmax:15,dt:1,ymax:30,dy:10,fn:t=>22*Math.cos(2*Math.PI*t/exT),h:240,extra:(X,Y,c)=>{let s='';if(exk>=1)for(let i=0;i<=4;i++)s+=`<circle cx="${X(i*exT)}" cy="${Y(22)}" r="5" fill="${c.acc}"/>`;if(exk>=2)s+=`<line x1="${X(0)}" x2="${X(4*exT)}" y1="${Y(26)}" y2="${Y(26)}" stroke="${c.acc}" stroke-width="2.5"/><text x="${X(2*exT)}" y="${Y(26)-6}" text-anchor="middle" style="fill:${c.acc};font-weight:700">4 T = 9,1 ms</text>`;return s}});
+const EX=['On repère des sommets faciles à lire : le premier est à t = 0.','Du 1<sup>er</sup> au 5<sup>e</sup> sommet, on compte <b>4 motifs</b> complets, qui durent Δt = 9,1 ms.','T = 9,1 ms / 4 ≈ 2,28 ms = 2,28 × 10<sup>−3</sup> s.','f = 1 / T = 1 / (2,28 × 10<sup>−3</sup> s) ≈ <b>440 Hz</b> : c\'est le la du diapason.'];
+$('#exnext').onclick=()=>{if(exk>=EX.length){exk=0;$('#exsteps').innerHTML='';$('#exnext').textContent='Étape suivante'}else{$('#exsteps').innerHTML+=`<li>${EX[exk]}</li>`;exk++;if(exk>=EX.length)$('#exnext').textContent='Revoir depuis le début'}exs.draw()};
+
+qcm($('#q3'),[
+ {id:'q3a',q:'Un phénomène se répète 50 fois par seconde. Sa fréquence vaut…',c:['0,02 Hz','50 Hz','50 s','0,02 s'],a:1,e:'La fréquence est le nombre de répétitions par seconde : 50 Hz. Sa période vaut T = 1/50 = 0,02 s.'},
+ {id:'q3b',q:'Si la période d\'un son diminue, sa fréquence…',c:['diminue','augmente','ne change pas'],a:1,e:'f = 1/T : quand T devient plus petit, f devient plus grande. Les motifs sont plus serrés.'},
+ {id:'q3c',q:'Quelle est l\'unité du hertz exprimée avec la seconde ?',c:['s','s<sup>2</sup>','s<sup>−1</sup>','m/s'],a:2,e:'1 Hz = 1 s<sup>−1</sup> : le hertz est l\'inverse de la seconde.'},
+ {id:'q3d',q:'Un micro est un capteur qui transforme…',c:['une tension en pression','une pression en tension électrique','une fréquence en période','un son en lumière'],a:1,e:'La membrane du micro suit les variations de pression de l\'air ; le micro produit une tension (en volts) qui les reproduit.'},
+ {id:'q3e',q:'Pourquoi mesure-t-on la durée de plusieurs motifs plutôt que d\'un seul ?',c:['Pour aller plus vite','Pour réduire l\'erreur relative de lecture','Parce qu\'un motif seul n\'a pas de période','Pour trouver la fréquence directement'],a:1,e:'L\'erreur de lecture (environ un demi-carreau) est la même quelle que soit la durée mesurée ; divisée par 4 motifs, elle pèse 4 fois moins sur T.'}]);
+
+/* ---------- lecture : pièges ---------- */
+scope($('#pitsvg'),{tmax:10,dt:1,ymax:30,dy:10,fn:sine(2,20),h:240,extra:(X,Y,c)=>{let s='';for(let i=0;i<5;i++){const t=.5+2*i;s+=`<circle cx="${X(t)}" cy="${Y(20)}" r="5" fill="${c.acc}"/><text x="${X(t)}" y="${Y(20)-10}" text-anchor="middle" style="fill:${c.acc};font-weight:700">${i+1}</text>`}
+ s+=`<line x1="${X(.5)}" x2="${X(8.5)}" y1="${Y(27)}" y2="${Y(27)}" stroke="${c.acc}" stroke-width="2.5"/><text x="${X(4.5)}" y="${Y(27)-5}" text-anchor="middle" style="fill:${c.acc};font-weight:700">8 ms</text>`;
+ s+=`<line x1="${X(2.5)}" x2="${X(3.5)}" y1="${Y(-26)}" y2="${Y(-26)}" stroke="${c.vio}" stroke-width="3"/><circle cx="${X(3.5)}" cy="${Y(-20)}" r="5" fill="${c.vio}"/><text x="${X(3)}" y="${Y(-26)+16}" text-anchor="middle" style="fill:${c.vio};font-weight:700">1 ms</text>`;return s}});
+qcm($('#q4'),[
+ {id:'q4a',q:'Flèche orange : 8 ms séparent le sommet 1 du sommet 5. Quelle est la période ?',c:['1,6 ms (8 ÷ 5 sommets)','2 ms','8 ms','2,5 ms'],a:1,e:'Entre 5 sommets il y a 4 intervalles, donc 4 motifs : T = 8 ms / 4 = 2 ms. Diviser par 5 est l\'erreur classique.'},
+ {id:'q4b',q:'Flèche violette : un élève mesure 1 ms entre un sommet et le creux suivant et écrit T = 1 ms. A-t-il raison ?',c:['Oui','Non : c\'est une demi-période, T = 2 ms','Non : T = 0,5 ms'],a:1,e:'Du sommet au creux, le motif n\'est fait qu\'à moitié. Le signal n\'est revenu dans le même état qu\'au sommet suivant.'},
+ {id:'q4c',q:'Avec T = 2 ms, un élève écrit f = 1/2 = 0,5 Hz. Où est l\'erreur ?',c:['Il n\'y en a pas','Il fallait écrire T en secondes : f = 1/(2×10<sup>−3</sup> s) = 500 Hz','Il fallait multiplier : f = 2 × 1 000 = 2 000 Hz'],a:1,e:'f = 1/T demande T en secondes. 2 ms = 2 × 10<sup>−3</sup> s, donc f = 500 Hz (ou directement 1/2 kHz = 0,5 kHz).'}]);
+scope($('#cplxsvg'),{tmax:12,dt:1,ymax:30,dy:10,fn:cplx(4,24,.4),h:220});
+qcm($('#q4b'),[
+ {id:'q4d',q:'Signal ci-dessus (non sinusoïdal). Combien de motifs complets entre 0 et 12 ms, et quelle est sa période ?',c:['6 motifs, T = 2 ms','3 motifs, T = 4 ms','4 motifs, T = 3 ms','12 motifs, T = 1 ms'],a:1,e:'Un motif contient plusieurs bosses de hauteurs différentes. Il faut retrouver exactement le même dessin : il revient toutes les 4 ms, donc 3 motifs en 12 ms.'}]);
+
+/* ---------- lab ---------- */
+const LABS=[{T:2.5,dt:1},{T:2,dt:1},{T:4,dt:2},{T:1.25,dt:.5},{T:.8,dt:.5},{T:5,dt:2},{T:.4,dt:.2},{T:3,dt:2}];
+let lab=null,labP;
+function newLab(){labP=rnd(LABS);const cx=Math.random()<.4,ph=Math.random()*6.28,A=14+Math.random()*12,fn=cx?cplx(labP.T,A+4,ph):sine(labP.T,A,ph);const o={tmax:labP.dt*10,dt:labP.dt,ymax:30,dy:10,fn,snap:labP.dt/10,h:250,click:curT(0,'#labr')};
+ if(!lab)lab=scope($('#labsvg'),o);else{Object.assign(lab.o,o);lab.st.c=[];lab.draw()}$('#labr').textContent=`Échelle : 1 carreau = ${L(labP.dt)} ms. Place le premier curseur.`;$('#labm').textContent='';
+ const T=labP.T,f=1000/T,id='lab'+Date.now();
+ numQ($('#labq'),[{id:id+'T',q:'Période T :',u:'ms',a:T,tol:.04,e:`T = ${L(T)} ms = ${sci(T/1000)} s.`},{id:id+'f',q:'Fréquence f :',u:'Hz',a:f,tol:.04,e:`f = 1 / (${sci(T/1000)} s) = ${L(f)} Hz.`}])}
+$('#labnew').onclick=newLab;
+$('#labshow').onclick=()=>{const T=labP.T,fn=lab.o.fn;let tb=0,vb=-1e9;for(let i=0;i<400;i++){const t=i/400*T,v=fn(t);if(v>vb){vb=v;tb=t}}const n=Math.floor((lab.o.tmax-tb)/T+1e-9);lab.st.c=[+tb.toFixed(3),+(tb+n*T).toFixed(3)];lab.draw();
+ $('#labm').innerHTML=`Curseurs placés sur deux sommets identiques séparés par <b>${n} motifs</b> : Δt = ${L(n*T,3)} ms, donc T = ${L(n*T,3)} / ${n} = <b>${L(T)} ms</b>, puis f = 1/T = ${L(1000/T)} Hz.`};
+newLab();
+
+/* ---------- milli ---------- */
+const U={s:1,ms:1e-3,'µs':1e-6,Hz:1,kHz:1e3,MHz:1e6};const EXP={s:0,ms:-3,'µs':-6,Hz:0,kHz:3,MHz:6};
+function inv(){const x=pn($('#invx').value),u=$('#invu').value,r=$('#invr');if(isNaN(x)||x<=0){r.innerHTML='<p class="lab">Écris une valeur positive.</p>';return}
+ const per=['s','ms','µs'].includes(u),si=x*U[u],y=1/si,e=EXP[u];const ue=e?` × 10<sup>${e<0?'−'+(-e):e}</sup>`:'';
+ const best=per?fq(y):(y>=1?L(y,3)+' s':y>=1e-3?L(y*1e3,3)+' ms':L(y*1e6,3)+' µs');const pair={ms:'kHz','µs':'MHz',s:'Hz',kHz:'ms',MHz:'µs',Hz:'s'}[u];
+ r.innerHTML=`<p>${per?'T':'f'} = ${L(x)} ${u} = ${L(x)}${ue} ${per?'s':'Hz'}</p><p>${per?'f':'T'} = 1 / (${L(x)}${ue} ${per?'s':'Hz'}) = ${sci(y)} ${per?'Hz':'s'}</p><p class="read">${per?'f':'T'} = ${best}</p><p class="lab">Raccourci : 1 / ${L(x)} = ${L(1/x,3)}, et l'inverse de « ${u} » donne des « ${pair} ».</p>`}
+$('#invx').oninput=inv;$('#invu').onchange=inv;inv();
+
+qcm($('#q5'),[
+ {id:'q5a',q:'4,5 ms = ?',c:['4,5 × 10<sup>3</sup> s','4,5 × 10<sup>−3</sup> s','4,5 × 10<sup>−6</sup> s','0,45 s'],a:1,e:'milli = 10<sup>−3</sup> : 4,5 ms = 4,5 × 10<sup>−3</sup> s = 0,0045 s.'},
+ {id:'q5b',q:'1 / (10<sup>−3</sup>) = ?',c:['10<sup>−3</sup>','−10<sup>3</sup>','10<sup>3</sup>','1'],a:2,e:'1 / 10<sup>n</sup> = 10<sup>−n</sup>, donc 1 / 10<sup>−3</sup> = 10<sup>3</sup> = 1 000. L\'inverse d\'un millième, c\'est un millier.'},
+ {id:'q5c',q:'T = 4 ms. Quelle est la fréquence ?',c:['0,25 Hz','250 Hz','4 000 Hz','2,5 kHz'],a:1,e:'f = 1 / (4 × 10<sup>−3</sup> s) = 0,25 × 10<sup>3</sup> Hz = 250 Hz. Raccourci : 1/4 = 0,25, et 1/ms donne des kHz : 0,25 kHz = 250 Hz.'},
+ {id:'q5d',q:'f = 2 kHz. Quelle est la période ?',c:['0,5 ms','2 ms','500 s','0,5 s'],a:0,e:'T = 1 / (2 × 10<sup>3</sup> Hz) = 0,5 × 10<sup>−3</sup> s = 0,5 ms.'},
+ {id:'q5e',q:'10<sup>−3</sup> × 10<sup>5</sup> = ?',c:['10<sup>−15</sup>','10<sup>2</sup>','10<sup>8</sup>','10<sup>−2</sup>'],a:1,e:'On additionne les exposants : −3 + 5 = 2.'}]);
+const GC=[
+ ()=>{const v=rnd([2.5,4,0.8,12,1.5,250,0.25]);return{q:`Convertis ${L(v)} ms en secondes.`,u:'s',a:v/1000,e:`${L(v)} ms = ${L(v)} × 10<sup>−3</sup> s = ${sci(v/1000)} s.`}},
+ ()=>{const v=rnd([0.004,0.0025,0.02,0.15,1.2,0.0008]);return{q:`Convertis ${L(v)} s en millisecondes.`,u:'ms',a:v*1000,e:`On multiplie par 1 000 : ${L(v)} s = ${L(v*1000)} ms.`}},
+ ()=>{const T=rnd([0.5,1,2,2.5,4,5,8,10,20,0.25]);return{q:`Un son a une période T = ${L(T)} ms. Calcule sa fréquence en Hz.`,u:'Hz',a:1000/T,e:`f = 1 / (${L(T)} × 10<sup>−3</sup> s) = ${L(1000/T)} Hz (= ${L(1/T)} kHz).`}},
+ ()=>{const f=rnd([0.5,1,2,4,5,8,10,20,0.4]);return{q:`Un son a une fréquence f = ${L(f)} kHz. Calcule sa période en ms.`,u:'ms',a:1/f,e:`T = 1 / (${L(f)} × 10<sup>3</sup> Hz) = ${sci(1/f/1000)} s = ${L(1/f)} ms.`}},
+ ()=>{const f=rnd([4400,880,15000,250,62000]);return{q:`Convertis ${L(f)} Hz en kHz.`,u:'kHz',a:f/1000,e:`On divise par 1 000 : ${L(f)} Hz = ${L(f/1000)} kHz.`}},
+ ()=>{const T=rnd([20,50,100,0.05,0.02]);return{q:`Période T = ${L(T)} ms : fréquence en Hz ?`,u:'Hz',a:1000/T,e:`f = 1 / (${L(T)} × 10<sup>−3</sup> s) = ${L(1000/T)} Hz.`}}];
+series('#gconvn','#gconv','#gcvs',()=>rnd(GC)(),'num');
+
+/* ---------- IV fréquences ---------- */
+const FX=f=>Math.max(0,Math.min(100,Math.log10(f)/7*100));
+const BANDS=[['Infrasons',1,20,'#8aa1c4'],['Graves',20,200,'#6a4fb3'],['Médiums',200,2000,'#8b6bd6'],['Aigus',2000,20000,'#b09ae6'],['Ultrasons',20000,1e7,'#e8552f']];
+const WHO=[['Humain',20,20000],['Chien',50,60000],['Dauphin',100,200000],['Éléphant',15,10000]];
+const APP=[['Nettoyage',40000,80000],['Échographie',1e6,1e7]];
+function fmap(el,marker){const ax=[1,10,100,1e3,1e4,1e5,1e6,1e7];
+ el.innerHTML=`<style>.fm{position:relative;margin:8px 0 6px}.fm .bd{display:flex;height:34px;border-radius:8px;overflow:hidden}.fm .bd span{display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:600;overflow:hidden;white-space:nowrap}.fm .r{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px;align-items:center;font-size:14px;margin:5px 0}.fm .tr{position:relative;height:16px;background:var(--lil);border-radius:4px}.fm .tr i{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--vio)}.fm .tr i.ap{background:var(--acc)}.fm .ax{position:relative;height:18px;font-size:13px;color:var(--mut)}.fm .ax span{position:absolute;transform:translateX(-50%)}.fm .mk{position:absolute;top:0;bottom:0;width:3px;background:var(--acc);pointer-events:none}.fm .in{position:relative}</style>
+ <div class="fm"><div class="r"><span></span><div class="in"><div class="bd">${BANDS.map(b=>`<span style="width:${FX(b[2])-FX(b[1])}%;background:${b[3]}" title="${b[0]}">${b[0]}</span>`).join('')}</div></div></div>
+ ${WHO.map(w=>`<div class="r"><span>${w[0]}</span><div class="tr"><i style="left:${FX(w[1])}%;width:${FX(w[2])-FX(w[1])}%"></i></div></div>`).join('')}
+ ${APP.map(w=>`<div class="r"><span>${w[0]}</span><div class="tr"><i class="ap" style="left:${FX(w[1])}%;width:${FX(w[2])-FX(w[1])}%"></i></div></div>`).join('')}
+ <div class="r"><span class="lab">Hz</span><div class="ax">${ax.map((a,i)=>`<span style="left:${FX(a)}%">${i%2===0||i===3?['1','10','100','1 k','10 k','100 k','1 M','10 M'][i]:''}</span>`).join('')}</div></div>
+ ${marker?'<div class="mk" id="fmk"></div>':''}</div>`}
+fmap($('#fmap'),true);
+const band=f=>f<20?'infrason (inaudible pour l\'humain)':f<200?'son grave':f<2000?'son médium':f<=20000?'son aigu':'ultrason (inaudible pour l\'humain)';
+function fxu(){const f=10**+$('#fx').value;$('#fxv').textContent=fq(f);const hear=WHO.filter(w=>f>=w[1]&&f<=w[2]).map(w=>w[0].toLowerCase());
+ $('#fxr').innerHTML=`${band(f)}<br><span class="lab">Entendu par : ${hear.length?hear.join(', '):'aucun des quatre'}</span>`;
+ const mk=$('#fmk'),tr=$('#fmap .tr');if(mk&&tr){const fm=$('#fmap .fm').getBoundingClientRect(),t=tr.getBoundingClientRect();mk.style.left=(t.left-fm.left+t.width*FX(f)/100-1)+'px'}
+ $('#fxplay').disabled=f<20||f>18000}
+$('#fx').oninput=fxu;fxu();const ro2=new ResizeObserver(fxu);ro2.observe($('#fmap'));
+$('#fxplay').onclick=()=>tone(10**+$('#fx').value,.08,1);
+const GF=[[8,'Hz'],[15,'Hz'],[0.15,'kHz'],[440,'Hz'],[1.2,'kHz'],[3500,'Hz'],[12,'kHz'],[0.05,'kHz'],[45,'kHz'],[2.5,'MHz'],[150,'Hz'],[18000,'Hz'],[0.8,'kHz'],[25000,'Hz'],['T',100],['T',20],['T',4],['T',0.25],['T',0.02]];
+const BN=['Infrason','Grave','Médium','Aigu','Ultrason'];const bi=f=>f<20?0:f<200?1:f<2000?2:f<=20000?3:4;
+series('#gfreqn','#gfreq','#gfs',()=>{const g=rnd(GF);let f,q;if(g[0]==='T'){f=1000/g[1];q=`Un son a une période T = ${L(g[1])} ms. Dans quel domaine est-il ?`}else{f=g[0]*U[g[1]];q=`Un son a une fréquence de ${L(g[0])} ${g[1]}. Dans quel domaine est-il ?`}
+ return{q,c:BN,a:bi(f),e:`${g[0]==='T'?`f = 1 / (${L(g[1])} × 10<sup>−3</sup> s) = `:''}${L(f)} Hz : ${band(f)}.`}},'qcm');
+
+/* ---------- dB ---------- */
+let P=1,H=[];const L0=60;
+const SC=[[0,'seuil d\'audibilité'],[30,'chambre'],[60,'fenêtre sur rue'],[70,'salle de classe'],[85,'seuil de risque'],[90,'seuil de danger'],[105,'concert'],[120,'seuil de douleur'],[140,'avion au décollage']];
+function dbu(){const Lv=L0+10*Math.log10(P);$('#dbr').innerHTML=`Puissance = ${sci(P)} × P<sub>0</sub> → L = <b>${L(Lv,3)} dB</b>`;
+ const z=Lv<85?'sans danger immédiat':Lv<90?'zone de risque':Lv<120?'zone de danger':'au-delà du seuil de douleur';
+ $('#dbscale').innerHTML=`<div style="position:relative;margin:26px 0 8px"><div style="display:flex;height:16px;border-radius:8px;overflow:hidden">${[[0,85,'#5fb985'],[85,90,'#e8b33b'],[90,120,'#e8752f'],[120,140,'#c0392b']].map(z=>`<i style="width:${(z[1]-z[0])/140*100}%;background:${z[2]}"></i>`).join('')}</div>
+ <div style="position:absolute;left:calc(${Math.max(0,Math.min(140,Lv))/140*100}% - 2px);top:-22px;bottom:-4px;width:4px;background:var(--ink)"><span style="position:absolute;top:-2px;left:8px;white-space:nowrap;font-weight:700;font-size:14px">${L(Lv,3)} dB</span></div></div>
+ <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--mut)"><span>0</span><span>85</span><span>120</span><span>140 dB</span></div><p class="lab">${z} · repères : ${SC.filter(s=>Math.abs(s[0]-Lv)<=15).map(s=>s[0]+' dB '+s[1]).join(', ')||'—'}</p>`;
+ $('#dbhist').innerHTML=H.length?'Parcours : 60 dB '+H.join(' '):''}
+$$('[data-k]').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;P*=k;const d=10*Math.log10(k);H.push(`→ (${k>=1?'×'+L(k):'÷'+L(1/k)}) ${L(L0+10*Math.log10(P),3)} dB`);if(H.length>6)H.shift();dbu()});
+$('#dbreset').onclick=()=>{P=1;H=[];dbu()};dbu();
+const dbn=()=>{const n=+$('#dbn').value,l1=+$('#dbl1').value,Lt=l1+10*Math.log10(n);$('#dbnv').textContent=n;$('#dbnr').innerHTML=`L = ${l1} + 10 × log(${n}) ≈ <b>${L(Lt,3)} dB</b>${n===2?' (+3 dB, pas le double !)':n===10?' (+10 dB)':n===100?' (+20 dB)':''}`};$('#dbn').oninput=dbn;$('#dbl1').onchange=dbn;dbn();
+qcm($('#q6'),[
+ {id:'q6a',q:'Une machine produit 60 dB. Deux machines identiques produisent…',c:['120 dB','63 dB','60 dB','66 dB'],a:1,e:'La puissance sonore double, donc le niveau augmente de 3 dB : 63 dB. Les décibels ne s\'additionnent pas.'},
+ {id:'q6b',q:'La puissance sonore est multipliée par 100. Le niveau sonore…',c:['est multiplié par 100','augmente de 100 dB','augmente de 20 dB','augmente de 2 dB'],a:2,e:'×10 → +10 dB, donc ×100 = ×10 ×10 → +10 +10 = +20 dB.'},
+ {id:'q6c',q:'Combien de violons identiques faut-il pour passer de 70 dB (un violon) à 80 dB ?',c:['2','10','20','100'],a:1,e:'+10 dB correspond à une puissance multipliée par 10, donc 10 violons.'},
+ {id:'q6d',q:'À partir de quel niveau y a-t-il un risque pour l\'audition ?',c:['0 dB','60 dB','85 dB','120 dB'],a:2,e:'Seuil de risque 85 dB, seuil de danger 90 dB, seuil de douleur 120 dB.'},
+ {id:'q6e',q:'Un son à 0 dB, c\'est…',c:['l\'absence totale de son','le plus faible son audible à 1 000 Hz','un son dangereux'],a:1,e:'0 dB est le seuil d\'audibilité, pas le silence absolu : on peut même avoir des niveaux négatifs.'}]);
+const GD=[
+ ()=>{const l=rnd([50,60,65,70,80]),k=rnd([2,4,8,10,100,20,1000]);const a=Math.round(l+10*Math.log10(k));return{q:`Une source produit ${l} dB. Quel niveau produisent ${L(k)} sources identiques ?`,u:'dB',a,abs:.6,e:`×${L(k)} = ${k===20?'×2 ×10 → +3 +10':k===4?'×2 ×2 → +3 +3':k===8?'×2 ×2 ×2 → +3 +3 +3':k===2?'+3':k===10?'+10':k===100?'×10 ×10 → +20':'×10 ×10 ×10 → +30'} dB, donc L = ${a} dB.`}},
+ ()=>{const d=rnd([3,6,9,10,20,13,30]);const k={3:2,6:4,9:8,10:10,20:100,13:20,30:1000}[d];const l=rnd([40,50,60,70]);return{q:`Le niveau passe de ${l} dB à ${l+d} dB. Par combien la puissance sonore a-t-elle été multipliée ?`,u:'',a:k,tol:.03,e:`+${d} dB ${d===13?'= +10 +3 → ×10 ×2':d===6?'= +3 +3 → ×2 ×2':d===9?'= +3 +3 +3 → ×2 ×2 ×2':''} → puissance × ${L(k)}.`}},
+ ()=>{const l=rnd([70,80,90,95]),k=rnd([2,4,10]);const a=l-Math.round(10*Math.log10(k));return{q:`Un appareil produit ${l} dB. On divise sa puissance sonore par ${k}. Nouveau niveau ?`,u:'dB',a,abs:.6,e:`÷${k} → −${Math.round(10*Math.log10(k))} dB, donc ${a} dB.`}}];
+series('#gdbn','#gdb','#gdbs',()=>rnd(GD)(),'num');
+
+/* ---------- V timbre ---------- */
+const PRE={pur:[100,0,0,0,0,0],flute:[100,35,15,6,3,0],clar:[100,0,60,0,35,0],guit:[60,100,50,60,30,25]};let hA=[...PRE.pur];
+$('#hsl').innerHTML=hA.map((v,i)=>`<div style="display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:8px;align-items:center"><label class="lab" for="h${i}">${i?'Harmonique '+(i+1):'Fondamentale'}</label><input type="range" id="h${i}" min="0" max="100" value="${v}"><span id="hv${i}" class="lab"></span></div>`).join('');
+const hc=$('#hwc');
+function hdraw(){const [x,W,H]=prep(hc);const f0=+$('#hf').value,vio=cv('--vio'),line=cv('--line'),mut=cv('--mut');const tot=hA.reduce((a,b)=>a+b,0)||1;
+ x.strokeStyle=line;x.beginPath();x.moveTo(0,H/2);x.lineTo(W,H/2);x.stroke();x.strokeStyle=vio;x.lineWidth=2.5;x.beginPath();
+ for(let p=0;p<=W;p++){const w=p/W*3*2*Math.PI;let v=0;hA.forEach((a,i)=>v+=a*Math.sin((i+1)*w));const y=H/2-v/tot*(H*.45);p?x.lineTo(p,y):x.moveTo(p,y)}x.stroke();
+ x.fillStyle=mut;x.font='13px "Source Sans 3"';x.fillText('3 périodes : T = '+L(1000/f0,3)+' ms',6,H-6);
+ hA.forEach((v,i)=>$('#hv'+i).textContent=L((i+1)*f0)+' Hz')}
+hA.forEach((v,i)=>$('#h'+i).oninput=e=>{hA[i]=+e.target.value;hdraw()});
+$$('[data-p]').forEach(b=>b.onclick=()=>{hA=[...PRE[b.dataset.p]];hA.forEach((v,i)=>$('#h'+i).value=v);$$('[data-p]').forEach(x=>x.className=x===b?'':'ghost');hdraw()});
+$('#hf').onchange=hdraw;const ro3=new ResizeObserver(hdraw);ro3.observe(hc);hdraw();
+$('#hplay').onclick=()=>{const a=ac();if(!a)return;const re=new Float32Array(7),im=new Float32Array(7);hA.forEach((v,i)=>im[i+1]=v/100);tone(+$('#hf').value,.12,1.5,a.createPeriodicWave(re,im))};
+qcm($('#q7'),[
+ {id:'q7a',q:'La fondamentale d\'une note vaut 660 Hz. Quelles sont les fréquences des harmoniques de rang 2 et 3 ?',c:['661 Hz et 662 Hz','1 320 Hz et 1 980 Hz','330 Hz et 220 Hz','1 320 Hz et 2 640 Hz'],a:1,e:'f<sub>n</sub> = n × f<sub>1</sub> : 2 × 660 = 1 320 Hz et 3 × 660 = 1 980 Hz.'},
+ {id:'q7b',q:'Une guitare et une flûte jouent la même note. Qu\'ont-elles en commun ?',c:['Le même timbre','La même fréquence fondamentale (même hauteur)','Les mêmes amplitudes d\'harmoniques','Rien'],a:1,e:'Même note = même hauteur = même fréquence fondamentale. Les harmoniques sont aux mêmes fréquences, mais avec des amplitudes différentes.'},
+ {id:'q7c',q:'Qu\'est-ce qui permet de distinguer ces deux instruments ?',c:['Leur hauteur','La fréquence de leurs harmoniques','L\'amplitude relative de leurs harmoniques : le timbre','Leur vitesse dans l\'air'],a:2,e:'Le timbre dépend des harmoniques présentes et de leurs amplitudes relatives.'},
+ {id:'q7d',q:'Le diapason émet un son pur. Son spectre contient…',c:['une seule fréquence','la fondamentale et toutes ses harmoniques','aucune fréquence'],a:0,e:'Un son pur est sinusoïdal : une seule fréquence, sans harmoniques.'},
+ {id:'q7e',q:'Une fréquence de 1 500 Hz peut-elle être une harmonique d\'un son de fondamentale 400 Hz ?',c:['Oui','Non'],a:1,e:'1 500 / 400 = 3,75 n\'est pas un entier : ce n\'est pas un multiple de 400 Hz.'}]);
+
+/* ---------- Exercice 1 ---------- */
+const ORD=['On appuie sur la touche du clavier','Un petit marteau frappe la corde','La corde se met à vibrer','La vibration est transmise à la caisse de résonance, qui l\'amplifie','L\'air de la salle vibre : l\'onde sonore se propage de proche en proche','Le tympan de l\'auditeur vibre à son tour'];
+let ord=[];function ordd(){const rest=shufO.filter(i=>!ord.includes(i));$('#ordsrc').innerHTML=rest.map(i=>`<button class="ghost" data-o="${i}">${ORD[i]}</button>`).join('');$('#orddst').innerHTML=ord.length?ord.map((i,k)=>`<div>${k+1}. ${ORD[i]}</div>`).join(''):'<span class="lab">Clique les étapes dans l\'ordre.</span>';
+ $$('[data-o]').forEach(b=>b.onclick=()=>{ord.push(+b.dataset.o);ordd()});
+ if(ord.length===ORD.length){const ok=ord.every((v,i)=>v===i);$('#ordfb').innerHTML=`<div class="fb ${ok?'ok':'ko'}">${ok?'<b>Parfait !</b> Une vibration (corde), amplifiée (caisse de résonance), puis transmise par un milieu matériel (l\'air) jusqu\'au récepteur (l\'oreille).':'<b>Pas tout à fait.</b> Pense à la chaîne : source qui vibre → amplification → milieu de propagation → récepteur. Recommence.'}</div>`;rec('ex1',ok)}else $('#ordfb').innerHTML=''}
+let shufO=shuf([0,1,2,3,4,5]);$('#ordreset').onclick=()=>{ord=[];shufO=shuf([0,1,2,3,4,5]);ordd()};ordd();
+
+/* ---------- Exercice 2 ---------- */
+numQ($('#e2'),[
+ {id:'e2a',q:'1. Vitesse du son dans l\'air :',u:'m/s',a:333.3,tol:.02,e:'v<sub>air</sub> = d<sub>1</sub> / Δt<sub>1</sub> = 1 000 m / 3,0 s ≈ 3,3 × 10<sup>2</sup> m/s.'},
+ {id:'e2b',q:'1. Vitesse du son dans l\'eau liquide :',u:'m/s',a:1500,tol:.02,e:'v<sub>eau</sub> = 15 m / (1,0 × 10<sup>−2</sup> s) = 1,5 × 10<sup>3</sup> m/s. Attention : diviser par 10<sup>−2</sup>, c\'est multiplier par 100.'}]);
+qcm($('#e2b'),[{id:'e2c',q:'2. Quelle propriété peut-on en déduire ?',c:['Le son va plus vite dans l\'air que dans l\'eau','Le son va plus vite dans un liquide que dans un gaz : la vitesse dépend de l\'état physique du milieu','Le son a la même vitesse partout'],a:1,e:'Ici v<sub>eau</sub> ≈ 4,5 × v<sub>air</sub>. En général, le son est plus rapide dans les liquides que dans les gaz, et encore plus dans les solides.'}]);
+
+/* ---------- Exercice 3 ---------- */
+scope($('#e3svg'),{tmax:10,dt:1,ymax:30,dy:10,fn:t=>20*Math.sin(2*Math.PI*t/2.25),snap:.05,h:250,click:curT(0,'#e3r')});
+numQ($('#e3'),[
+ {id:'e3a',q:'Période T :',u:'ms',a:2.25,tol:.04,e:'4 motifs durent 9,0 ms : T = 9,0 ms / 4 = 2,25 ms = 2,25 × 10<sup>−3</sup> s.'},
+ {id:'e3b',q:'Fréquence f :',u:'Hz',a:444,tol:.03,e:'f = 1 / (2,25 × 10<sup>−3</sup> s) ≈ 444 Hz, soit environ 4,4 × 10<sup>2</sup> Hz.'}]);
+
+/* ---------- Exercice 4 ---------- */
+$('#e4show').onclick=()=>{const m=$('#e4map');m.hidden=!m.hidden;if(!m.hidden&&!m.innerHTML)fmap(m,false);$('#e4show').textContent=m.hidden?'Afficher la correction':'Masquer la correction'};
+let e4f,e4n=0;const E4=[30,12,25000,80000,40,150000,5000,70,18000,120000,45000];
+function e4new(){e4f=rnd(E4.filter(x=>x!==e4f));e4n++;$('#e4q').innerHTML=`<p class="read">${fq(e4f)}</p><div class="ck">${WHO.map((w,i)=>`<label><input type="checkbox" value="${i}">${w[0]}</label>`).join('')}</div>`;$('#e4fb').innerHTML=''}
+$('#e4new').onclick=e4new;
+$('#e4chk').onclick=()=>{const sel=$$('#e4q input').filter(c=>c.checked).map(c=>+c.value),good=WHO.map((w,i)=>e4f>=w[1]&&e4f<=w[2]?i:-1).filter(i=>i>=0);const ok=sel.length===good.length&&sel.every(i=>good.includes(i));
+ $('#e4fb').innerHTML=`<div class="fb ${ok?'ok':'ko'}">${ok?'<b>Exact !</b>':'<b>Non.</b>'} À ${fq(e4f)}, ${good.length?'entendent : '+good.map(i=>WHO[i][0].toLowerCase()).join(', '):'aucun de ces animaux n\'entend'}. ${e4f<20?'C\'est un infrason.':e4f>20000?'C\'est un ultrason pour l\'humain.':''}</div>`;rec('e4-'+e4n,ok)};
+e4new();
+
+/* ---------- Exercice 5 ---------- */
+$('#t5chk').onclick=()=>{let g=0;$$('#t5 input').forEach(i=>{const ok=Math.abs(pn(i.value)-+i.dataset.a)<.6;i.style.borderColor=ok?'var(--ok)':'var(--ko)';if(ok)g++});const ok=g===4;
+ $('#t5fb').innerHTML=`<div class="fb ${ok?'ok':'ko'}">${ok?'<b>Tableau complet !</b> Chaque doublement ajoute 3 dB ; de 2,0 à 8,0 × 10<sup>−5</sup>, l\'intensité est multipliée par 4, donc +6 dB.':`<b>${g} / 4.</b> Observe : de 2,5 × 10<sup>−6</sup> à 5,0 × 10<sup>−6</sup>, I double. Et de 2,0 × 10<sup>−5</sup> à 8,0 × 10<sup>−5</sup>, I est multipliée par 4 = 2 × 2.`}</div>`;rec('ex5',ok)};
+$('#t5sol').onclick=()=>{$$('#t5 input').forEach(i=>{i.value=i.dataset.a;i.style.borderColor='var(--ok)'});rec('ex5',false);$('#t5fb').innerHTML='<div class="fb ko"><b>Solution.</b> 64 → 67 → 70 → 73 → 79 dB : chaque doublement ajoute 3 dB. Pour 8,0 × 10<sup>−5</sup> (= 4 × 2,0 × 10<sup>−5</sup>), on ajoute 2 × 3 = 6 dB à 73 dB.</div>'};
+}
+</script>
+</body>
+</html>
